@@ -1,4 +1,74 @@
-<!DOCTYPE HTML>
-<html lang="eng">
-    
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home — My Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home">My<span style="color:#eeaaee">Portfolio</span></a>
+      <nav>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+        <div id="primary-navigation" class="nav-links">
+          <a href="index.html" class="active">Home Page</a>
+          <a href="projects.html">Projects</a>
+          <a href="index.html#about">About Me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <aside class="profile-card">
+        <img src="images/16.jpg" alt="Profile picture" class="profile-pic" />
+        <div class="profile-name">Your Name</div>
+        <div class="profile-title">BASC student</div>
+        <p class="profile-bio">Hi! I'm a first year Computer Science major in ADA University.</p>
+        
+      </aside>
+
+      <section class="content">
+        <h1>Welcome 👋</h1>
+        <p class="small">This is a simple homepage template with a navigation bar and a profile picture section. Use the links above to jump to your sections.</p>
+
+        <hr style="margin:1rem 0" />
+
+        <h2 id="projects">Projects</h2>
+        <p class="small">Add a few featured projects here. Example: a project thumbnail, description and link to details.</p>
+
+        <h2 id="about" style="margin-top:1.25rem">About Me</h2>
+        <p class="small">Write a short paragraph about yourself—your interests, skills, and what kinds of projects you enjoy working on.</p>
+      </section>
+    </section>
+
+    <footer class="footer">
+      Built with ❤️ — <span class="small">Replace the image at <code>images/16.jpg</code> with your photo</span>
+    </footer>
+  </main>
+
+  <script>
+    // Simple nav toggle for small screens
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('show');
+    });
+
+    // Highlight active link on click
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.nav-links a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+        navLinks.classList.remove('show');
+        toggle.setAttribute('aria-expanded','false');
+      });
+    });
+  </script>
+</body>
 </html>
