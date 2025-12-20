@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Art — My Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">My<span style="color:#eeaaee">Portfolio</span></a>
+      <nav>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+        <div id="primary-navigation" class="nav-links">
+          <a href="index.html">Home Page</a>
+          <a href="projects.html">Projects</a>
+          <a href="art.html" class="active">Art</a>
+          <a href="index.html#about">About Me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content">
+      <div class="projects-header">
+        <h1>Art</h1>
+      </div>
+
+      <div class="art-grid">
+        <article class="art-card">
+          <img src="images/art1.jpg" alt="Art 1">
+          <div class="art-body">
+            <h3>Art 1</h3>
+            <p class="small">Add a short caption or description for this piece.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="images/art2.jpg" alt="Art 2">
+          <div class="art-body">
+            <h3>Art 2</h3>
+            <p class="small">Add a short caption or description for this piece.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="images/art3.jpg" alt="Art 3">
+          <div class="art-body">
+            <h3>Art 3</h3>
+            <p class="small">Add a short caption or description for this piece.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="images/art4.jpg" alt="Art 4">
+          <div class="art-body">
+            <h3>Art 4</h3>
+            <p class="small">Add a short caption or description for this piece.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="images/art5.jpg" alt="Art 5">
+          <div class="art-body">
+            <h3>Art 5</h3>
+            <p class="small">Add a short caption or description for this piece.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="small" style="margin-top:1rem">Tip: Place your images in the <code>images/</code> folder and name them <code>art1.jpg</code> through <code>art5.jpg</code>. If you want, I can add them for you.</p>
+    </section>
+
+    <footer class="footer">
+      Back to <a href="index.html">Home</a>
+    </footer>
+  </main>
+
+  <script>
+    // Nav toggle (same behavior used on other pages)
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.nav-links a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+        navLinks.classList.remove('show');
+        toggle.setAttribute('aria-expanded','false');
+      });
+    });
+  </script>
+</body>
+</html>
